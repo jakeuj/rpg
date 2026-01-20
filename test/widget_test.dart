@@ -11,20 +11,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rpg/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+  testWidgets('RPG app smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const RPGApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Verify that the app starts with the guild screen
+    expect(find.text('冒險者公會物語2'), findsOneWidget);
+    expect(find.text('新手公會'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Verify bottom navigation is present
+    expect(find.text('公會'), findsOneWidget);
+    expect(find.text('冒險者'), findsOneWidget);
+    expect(find.text('任務'), findsOneWidget);
+    expect(find.text('裝備'), findsOneWidget);
+    expect(find.text('設定'), findsOneWidget);
   });
 }
